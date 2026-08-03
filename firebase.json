@@ -1,0 +1,8 @@
+{
+  "firestore": {
+    "databaseId": "ai-studio-openvpmsocialstu-78fda430-0b7f-4e1b-9dbd-b00dbc18d99b",
+    "rules": "firestore.rules",
+    "edition": "ENTERPRISE",
+    "dataAccessMode": "FIRESTORE_NATIVE"
+  }
+}
