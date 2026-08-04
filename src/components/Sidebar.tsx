@@ -81,9 +81,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#134027] text-white">
+    <div className="flex flex-col h-full glass-dark text-white">
       {/* Brand Header */}
-      <div className="p-5 flex items-center justify-between border-b border-[#1B5E3A]">
+      <div className="p-6 flex items-center justify-between border-b border-white/10">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#B89628] flex items-center justify-center text-slate-900 shadow-md shrink-0 font-bold">
             <Stethoscope className="w-6 h-6 text-[#134027]" />
@@ -124,10 +124,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
                   title={collapsed ? item.label : undefined}
-                  className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer group relative ${
+                  className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-xs font-bold transition-all cursor-pointer group relative ${
                     active
-                      ? 'bg-[#1B5E3A] text-white shadow-md border-l-4 border-[#D4AF37]'
-                      : 'text-emerald-100/70 hover:bg-[#1B5E3A]/60 hover:text-white'
+                      ? 'bg-white/10 text-white shadow-lg border-l-4 border-[#D4AF37] backdrop-blur-md'
+                      : 'text-emerald-100/70 hover:bg-white/5 hover:text-white hover-lift'
                   }`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${active ? 'text-[#D4AF37]' : 'text-emerald-300/70'}`} />
@@ -153,9 +153,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Footer / Fear-Free Badge & Collapse Toggle */}
-      <div className="p-4 border-t border-[#1B5E3A] space-y-3">
+      <div className="p-5 border-t border-white/10 space-y-4">
         {!collapsed && (
-          <div className="bg-[#1B5E3A]/80 p-3 rounded-xl border border-[#D4AF37]/20 flex items-center gap-2.5 text-xs text-emerald-100">
+          <div className="bg-white/5 backdrop-blur-md p-4 rounded-2xl border border-[#D4AF37]/30 flex items-center gap-3 text-xs text-emerald-100 hover-lift shadow-lg">
             <ShieldCheck className="w-5 h-5 text-[#D4AF37] shrink-0" />
             <div className="min-w-0">
               <div className="font-bold text-[11px] text-white">Fear-Free Standard</div>

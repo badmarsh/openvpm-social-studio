@@ -150,7 +150,10 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#2D3748] font-sans antialiased flex flex-col selection:bg-[#D4AF37]/30">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#2D3748] font-sans antialiased flex flex-col selection:bg-[#D4AF37]/30 relative overflow-x-hidden">
+      {/* Decorative ambient background blur */}
+      <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#D4AF37]/10 blur-[100px] pointer-events-none" />
+      <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#134027]/5 blur-[100px] pointer-events-none" />
       {/* Responsive Collapsible Sidebar Navigation */}
       <Sidebar
         currentTab={currentTab}

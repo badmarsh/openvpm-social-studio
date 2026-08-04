@@ -37,7 +37,7 @@ interface GenerationWizardProps {
   templates: Template[];
   role: UserRole;
   onSavePost: (post: Post) => void;
-  onZrušiť: () => void;
+  onCancel: () => void;
 }
 
 export const GenerationWizard: React.FC<GenerationWizardProps> = ({
@@ -47,7 +47,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
   templates,
   role,
   onSavePost,
-  onZrušiť
+  onCancel
 }) => {
   // Wizard Step State (1: Inputs, 2: Copy, 3: Visual, 4: Light Edit, 5: Review & Save)
   const [step, setStep] = useState<number>(1);
@@ -261,18 +261,18 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E8E1D5] shadow-sm overflow-hidden pb-8">
+    <div className="glass-panel glass-dark overflow-hidden pb-8">
       {/* Stepper Header */}
-      <div className="bg-[#F5F1EB] border-b border-[#E8E1D5] px-6 py-4">
+      <div className="bg-gray-800/60 backdrop-blur-md border-b border-gray-700/50 px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Wand2 className="w-5 h-5 text-[#3D8D95]" />
-            <h2 className="text-base font-bold text-[#2D3748]">
+            <h2 className="text-base font-bold text-gray-100">
               AI Content Studio Wizard
             </h2>
           </div>
           <button
-            onClick={onZrušiť}
+            onClick={onCancel}
             className="text-xs font-semibold text-gray-500 hover:text-stone-800 cursor-pointer"
           >
             Zrušiť & Exit
@@ -313,16 +313,16 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
       {/* STEP 1: TEMPLATE & INPUTS */}
       {step === 1 && (
         <div className="p-6 sm:p-8 space-y-6 max-w-3xl mx-auto">
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#2D3748]">Step 1: Choose Template & Details</h3>
-            <p className="text-xs text-gray-500">
+          <div className="space-y-1 mt-6">
+            <h3 className="text-lg font-bold text-gray-100">Step 1: Choose Template & Details</h3>
+            <p className="text-xs text-gray-400">
               Select a pre-designed veterinary template or start freeform.
             </p>
           </div>
 
           {/* Template Selector Dropdown */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#2D3748]">Template Selection</label>
+            <label className="text-xs font-bold text-gray-200">Template Selection</label>
             <select
               value={selectedTemplate?.id || 'freeform'}
               onChange={e => {
@@ -337,7 +337,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                   }
                 }
               }}
-              className="w-full p-3 bg-[#F5F1EB] border border-[#E8E1D5] rounded-xl text-xs font-semibold focus:ring-2 focus:ring-teal-500 focus:bg-white"
+              className="w-full p-3 bg-gray-800/80 border-gray-600/50 text-gray-100 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-teal-500 focus:bg-gray-900/90 focus:border-teal-500"
             >
               <option value="freeform">✨ Freeform (No Template - Custom Prompt)</option>
               {templates
@@ -352,7 +352,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
 
           {/* Topic / Context Input */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#2D3748]">
+            <label className="text-xs font-bold text-gray-200">
               {selectedTemplate?.name ? `Topic for "${selectedTemplate.name}"` : 'Topic or Key Message'}
             </label>
             <input
@@ -360,15 +360,15 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
               placeholder="e.g. Flea & Tick Prevention, Senior Pet Wellness, Dr. Lin's 5th Anniversary"
               value={topicInput}
               onChange={e => setTopicInput(e.target.value)}
-              className="w-full p-3 bg-[#F5F1EB] border border-[#E8E1D5] rounded-xl text-xs font-medium focus:ring-2 focus:ring-teal-500 focus:bg-white"
+              className="w-full p-3 bg-gray-800/80 border-gray-600/50 text-gray-100 rounded-xl text-xs font-medium focus:ring-2 focus:ring-teal-500 focus:bg-gray-900/90 focus:border-teal-500"
             />
           </div>
 
           {/* Additional Template Specific Inputs */}
           {selectedTemplate?.requiresQuoteInput && (
-            <div className="space-y-2 bg-blue-50/70 p-4 rounded-xl border border-blue-200">
-              <label className="text-xs font-bold text-blue-900 flex items-center gap-1.5">
-                <FileText className="w-4 h-4 text-blue-600" />
+            <div className="space-y-2 bg-blue-900/30 p-4 rounded-xl border border-blue-800/50 shadow-inner">
+              <label className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                <FileText className="w-4 h-4 text-blue-400" />
                 Paste Real Client Testimonial / Review (Guardrail: Never invent a quote!)
               </label>
               <textarea
@@ -376,19 +376,19 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                 placeholder="Paste the exact testimonial provided by the client..."
                 value={extraInputs.pastedQuote || ''}
                 onChange={e => setExtraInputs({ ...extraInputs, pastedQuote: e.target.value })}
-                className="w-full p-3 bg-white border border-blue-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                className="w-full p-3 bg-gray-800/80 border border-gray-600/50 rounded-xl text-xs text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
           )}
 
           {/* Required Consent Checkbox Guardrail */}
           {selectedTemplate?.requiresConsent && (
-            <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-2">
+            <div className="bg-amber-900/30 p-4 rounded-xl border border-amber-800/50 space-y-2">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-bold text-amber-900">Vyžaduje sa súhlas klienta</h4>
-                  <p className="text-[11px] text-amber-800 leading-relaxed mt-0.5">
+                  <h4 className="text-xs font-bold text-amber-300">Vyžaduje sa súhlas klienta</h4>
+                  <p className="text-[11px] text-amber-400/80 leading-relaxed mt-0.5">
                     This post features a client's pet or personal story. Practice guardrails require explicit client consent before releasing or scheduling.
                   </p>
                 </div>
@@ -409,7 +409,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
 
           {/* Platform Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#2D3748]">Cieľové platformy</label>
+            <label className="text-xs font-bold text-gray-200">Cieľové platformy</label>
             <div className="flex items-center gap-3">
               {(['IG', 'FB', 'GBP'] as Platform[]).map(p => {
                 const isSelected = selectedPlatforms.includes(p);
@@ -472,8 +472,8 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
         <div className="p-6 sm:p-8 space-y-6 max-w-4xl mx-auto">
           <div className="flex items-center justify-between border-b border-[#F5F1EB] pb-3">
             <div>
-              <h3 className="text-lg font-bold text-[#2D3748]">Step 2: AI Caption Variants & Značky (Hashtags)</h3>
-              <p className="text-xs text-gray-500">
+              <h3 className="text-lg font-bold text-gray-100">Step 2: AI Caption Variants & Značky (Hashtags)</h3>
+              <p className="text-xs text-gray-400">
                 Generated with clinical guardrails (Gemini Model: {copyModelUsed}). Select or edit your favorite.
               </p>
             </div>
@@ -506,7 +506,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                       className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                         isSelected
                           ? 'bg-[#F0F7F7] border-[#3D8D95] ring-2 ring-[#3D8D95] shadow-sm'
-                          : 'bg-white border-[#E8E1D5] hover:border-[#E8E1D5]'
+                          : 'bg-gray-800/60 border-gray-700/50 hover:border-gray-500/50 text-gray-200'
                       }`}
                     >
                       <div className="space-y-2">
@@ -552,7 +552,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                   rows={4}
                   value={editedCaption}
                   onChange={e => setEditedCaption(e.target.value)}
-                  className="w-full p-3 bg-white border border-[#E8E1D5] rounded-xl text-xs font-medium focus:ring-2 focus:ring-teal-500"
+                  className="w-full p-3 bg-gray-800/60 border-gray-700/50 text-gray-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-teal-500"
                 />
 
                 {/* Polish with AI Input */}
@@ -562,7 +562,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                     placeholder="Ask AI to refine (e.g. 'Make it slightly warmer', 'Emphasize call to book')"
                     value={polishInstruction}
                     onChange={e => setPolishInstruction(e.target.value)}
-                    className="flex-1 p-2 bg-white border border-[#E8E1D5] rounded-xl text-xs"
+                    className="flex-1 p-2 bg-gray-800/60 border-gray-700/50 text-gray-200 rounded-xl text-xs"
                   />
                   <button
                     onClick={handlePolishCaption}
@@ -577,7 +577,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
 
               {/* Hashtag Set & Alternatívny text */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-white p-4 rounded-xl border border-[#E8E1D5] space-y-2">
+                <div className="bg-gray-800/60 p-4 rounded-xl border border-gray-700/50 text-gray-200 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#2D3748]">Hashtag Set ({hashtags.length})</span>
                     <button
@@ -601,7 +601,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-xl border border-[#E8E1D5] space-y-2">
+                <div className="bg-gray-800/60 p-4 rounded-xl border border-gray-700/50 text-gray-200 space-y-2">
                   <span className="text-xs font-bold text-[#2D3748]">Accessibility Alternatívny text</span>
                   <p className="text-xs text-gray-500 leading-relaxed bg-[#F5F1EB] p-2.5 rounded-lg border border-[#F5F1EB]">
                     {altText || 'A warm veterinary scene depicting healthy pets.'}
@@ -613,14 +613,14 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
               <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
                 <button
                   onClick={() => setStep(1)}
-                  className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="glass-panel hover:bg-gray-700/80 text-gray-200 font-bold px-5 py-3 rounded-2xl hover-lift border border-gray-700/50 text-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" /> Späť to Inputs
                 </button>
 
                 <button
                   onClick={() => handleGenerateVisual()}
-                  className="bg-[#3D8D95] hover:bg-[#347A81] text-white font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-sm"
+                  className="bg-gradient-to-r from-[#3D8D95] to-[#2B6A70] hover:from-[#347A81] hover:to-[#22575C] text-white font-extrabold px-8 py-3 rounded-2xl hover-lift shadow-lg text-xs flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <ImageIcon className="w-4 h-4 text-amber-300" />
                   Proceed to Visual Generation <ArrowRight className="w-4 h-4" />
@@ -636,8 +636,8 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
         <div className="p-6 sm:p-8 space-y-6 max-w-4xl mx-auto">
           <div className="flex items-center justify-between border-b border-[#F5F1EB] pb-3">
             <div>
-              <h3 className="text-lg font-bold text-[#2D3748]">Step 3: Generate Branded Visual</h3>
-              <p className="text-xs text-gray-500">
+              <h3 className="text-lg font-bold text-gray-100">Step 3: Generate Branded Visual</h3>
+              <p className="text-xs text-gray-400">
                 Generate high-impact image visuals tailored to social aspect ratios.
               </p>
             </div>
@@ -652,7 +652,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
             {/* Pomer strán & Model Tier Controls */}
             <div className="space-y-4 md:col-span-1">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#2D3748]">Pomer strán</label>
+                <label className="text-xs font-bold text-gray-200">Pomer strán</label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { ratio: '1:1', label: '1:1 Square (IG/FB)' },
@@ -679,7 +679,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#2D3748]">Model Tier</label>
+                <label className="text-xs font-bold text-gray-200">Model Tier</label>
                 <div className="space-y-1.5">
                   {[
                     { id: 'standard', name: 'Standard (gemini-3.1-flash-image)' },
@@ -735,14 +735,14 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
           <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
             <button
               onClick={() => setStep(2)}
-              className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="glass-panel hover:bg-gray-700/80 text-gray-200 font-bold px-5 py-3 rounded-2xl hover-lift border border-gray-700/50 text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Späť to Copy
             </button>
 
             <button
               onClick={() => setStep(4)}
-              className="bg-[#3D8D95] hover:bg-[#347A81] text-white font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-gradient-to-r from-[#3D8D95] to-[#2B6A70] hover:from-[#347A81] hover:to-[#22575C] text-white font-extrabold px-8 py-3 rounded-2xl hover-lift shadow-lg text-xs flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <Edit3 className="w-4 h-4 text-amber-300" />
               Light Edit Pass <ArrowRight className="w-4 h-4" />
@@ -755,8 +755,8 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
       {step === 4 && (
         <div className="p-6 sm:p-8 space-y-6 max-w-4xl mx-auto">
           <div className="border-b border-[#F5F1EB] pb-3">
-            <h3 className="text-lg font-bold text-[#2D3748]">Step 4: Light Edit Pass</h3>
-            <p className="text-xs text-gray-500">
+            <h3 className="text-lg font-bold text-gray-100">Step 4: Light Edit Pass</h3>
+            <p className="text-xs text-gray-400">
               Customize text overlays, brand watermark, and fine-tune aesthetics without re-generating.
             </p>
           </div>
@@ -774,7 +774,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
                   placeholder="e.g. Spring Care Notice 🐾"
                   value={headlineText}
                   onChange={e => setHeadlineText(e.target.value)}
-                  className="w-full p-2.5 bg-[#F5F1EB] border border-[#E8E1D5] rounded-xl text-xs font-medium"
+                  className="w-full p-2.5 bg-gray-800/80 border-gray-600/50 text-gray-100 rounded-xl text-xs font-medium"
                 />
               </div>
 
@@ -810,14 +810,14 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
           <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
             <button
               onClick={() => setStep(3)}
-              className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="glass-panel hover:bg-gray-700/80 text-gray-200 font-bold px-5 py-3 rounded-2xl hover-lift border border-gray-700/50 text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Späť to Visuals
             </button>
 
             <button
               onClick={() => setStep(5)}
-              className="bg-[#3D8D95] hover:bg-[#347A81] text-white font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-gradient-to-r from-[#3D8D95] to-[#2B6A70] hover:from-[#347A81] hover:to-[#22575C] text-white font-extrabold px-8 py-3 rounded-2xl hover-lift shadow-lg text-xs flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <Calendar className="w-4 h-4 text-amber-300" />
               Final Review & Schedule <ArrowRight className="w-4 h-4" />
@@ -830,30 +830,30 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
       {step === 5 && (
         <div className="p-6 sm:p-8 space-y-6 max-w-3xl mx-auto">
           <div className="border-b border-[#F5F1EB] pb-3">
-            <h3 className="text-lg font-bold text-[#2D3748]">Step 5: Schedule & Save Post</h3>
-            <p className="text-xs text-gray-500">
+            <h3 className="text-lg font-bold text-gray-100">Step 5: Schedule & Save Post</h3>
+            <p className="text-xs text-gray-400">
               Set the publication date and submit as draft or schedule for posting.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#2D3748]">Scheduled Date</label>
+              <label className="text-xs font-bold text-gray-200">Scheduled Date</label>
               <input
                 type="date"
                 value={scheduledDate}
                 onChange={e => setScheduledDate(e.target.value)}
-                className="w-full p-2.5 bg-[#F5F1EB] border border-[#E8E1D5] rounded-xl text-xs font-semibold"
+                className="w-full p-2.5 bg-gray-800/80 border-gray-600/50 text-gray-100 rounded-xl text-xs font-semibold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#2D3748]">Scheduled Time</label>
+              <label className="text-xs font-bold text-gray-200">Scheduled Time</label>
               <input
                 type="text"
                 value={scheduledTime}
                 onChange={e => setScheduledTime(e.target.value)}
-                className="w-full p-2.5 bg-[#F5F1EB] border border-[#E8E1D5] rounded-xl text-xs font-semibold"
+                className="w-full p-2.5 bg-gray-800/80 border-gray-600/50 text-gray-100 rounded-xl text-xs font-semibold"
                 placeholder="10:00 AM"
               />
             </div>
@@ -868,7 +868,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
               </span>
             </div>
 
-            <p className="text-xs text-[#2D3748] italic bg-white p-3 rounded-xl border border-[#E8E1D5]">
+            <p className="text-xs text-gray-300 italic bg-gray-800/60 p-3 rounded-xl border border-gray-700/50 text-gray-300">
               "{editedCaption}"
             </p>
 
@@ -882,7 +882,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
           <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
             <button
               onClick={() => setStep(4)}
-              className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="glass-panel hover:bg-gray-700/80 text-gray-200 font-bold px-5 py-3 rounded-2xl hover-lift border border-gray-700/50 text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Späť to Edit
             </button>

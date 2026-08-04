@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
     <>
       {/* Top Header Bar */}
       <header
-        className={`sticky top-0 z-20 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E1D5] transition-all duration-300 ${
+        className={`sticky top-0 z-20 glass-panel border-b border-[#E8E1D5]/50 transition-all duration-300 ${
           collapsed ? 'md:ml-20' : 'md:ml-64'
         }`}
       >
@@ -101,13 +101,13 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Role Switcher Pill */}
-            <div className="flex items-center bg-[#F5F1EB] p-1 rounded-full border border-[#E8E1D5] text-xs">
+            <div className="flex items-center glass-panel p-1.5 rounded-full border border-white text-xs shadow-sm">
               <button
                 onClick={() => setRole('drafter')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold transition-all cursor-pointer min-h-[36px] ${
                   role === 'drafter'
-                    ? 'bg-[#134027] text-white shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-gradient-to-r from-[#134027] to-[#1B5E3A] text-white shadow-md'
+                    : 'text-stone-600 hover:text-stone-900 hover-lift'
                 }`}
               >
                 <UserCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -117,8 +117,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setRole('approver')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold transition-all cursor-pointer min-h-[36px] ${
                   role === 'approver'
-                    ? 'bg-[#134027] text-white shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-gradient-to-r from-[#134027] to-[#1B5E3A] text-white shadow-md'
+                    : 'text-stone-600 hover:text-stone-900 hover-lift'
                 }`}
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-[#D4AF37]" />
