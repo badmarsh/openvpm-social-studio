@@ -27,7 +27,7 @@ export const TemplateLibrary: React.FC<TemplateLibraryProps> = ({ templates, onS
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E8E1D5] shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-panel p-8 rounded-3xl border border-[#E8E1D5] shadow-sm relative overflow-hidden">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-[#134027] uppercase tracking-wider">
             <BookTemplate className="w-4 h-4 text-[#D4AF37]" />
@@ -47,10 +47,10 @@ export const TemplateLibrary: React.FC<TemplateLibraryProps> = ({ templates, onS
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#134027] text-white shadow-xs border border-[#D4AF37]/30'
-                  : 'bg-[#F5F1EB] text-stone-600 border border-[#E8E1D5] hover:bg-stone-200'
+                  ? 'bg-gradient-to-r from-[#134027] to-[#1B5E3A] text-white shadow-md border border-transparent'
+                  : 'glass-panel text-stone-600 hover-lift'
               }`}
             >
               {cat}
@@ -64,7 +64,7 @@ export const TemplateLibrary: React.FC<TemplateLibraryProps> = ({ templates, onS
         {filteredTemplates.map(tpl => (
           <div
             key={tpl.id}
-            className="group relative bg-white rounded-2xl shadow-xs border border-[#E8E1D5] hover:border-[#134027] hover:shadow-md transition-all flex flex-col h-full overflow-hidden"
+            className="group relative glass-panel rounded-3xl shadow-sm border border-[#E8E1D5] hover:border-[#D4AF37]/50 hover:shadow-xl hover-lift flex flex-col h-full overflow-hidden"
           >
             {/* Card Header / Image Container */}
             <div className="h-44 bg-[#F5F1EB] relative overflow-hidden shrink-0">
@@ -140,7 +140,7 @@ export const TemplateLibrary: React.FC<TemplateLibraryProps> = ({ templates, onS
       {/* Preview Modal */}
       {previewTemplate && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full p-6 border border-[#E8E1D5] shadow-2xl space-y-6 animate-in zoom-in-95 duration-200">
+          <div className="glass-panel rounded-3xl max-w-xl w-full p-8 border border-white/50 shadow-2xl space-y-6 animate-in zoom-in-95 duration-200">
             <div className="flex justify-between items-start pb-4 border-b border-[#E8E1D5]">
               <div>
                 <span className="text-[10px] font-bold bg-[#134027]/10 text-[#134027] px-2.5 py-0.5 rounded uppercase">

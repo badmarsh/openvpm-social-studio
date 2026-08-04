@@ -177,7 +177,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               onClick={() => {
                 showToast('Wellness Plán Aktualizovaný', 'Boli zaznamenané 2 nové aktivácie z kampane.');
               }}
-              className="font-bold text-[#134027] hover:underline cursor-pointer"
+              className="font-bold text-[#134027] hover:text-[#D4AF37] transition-colors cursor-pointer text-xs"
             >
               Pridať aktiváciu +
             </button>
@@ -185,7 +185,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Action Callouts / Notification Badges Widget */}
-        <div className="md:col-span-6 lg:col-span-5 bg-white p-6 rounded-2xl border border-[#E8E1D5] shadow-sm flex flex-col justify-between space-y-4">
+        <div className="md:col-span-6 lg:col-span-5 glass-panel p-6 rounded-3xl border border-[#E8E1D5] hover-lift flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between border-b border-stone-100 pb-3">
             <h3 className="text-xs font-bold text-[#2D3748] uppercase tracking-wider flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#D4AF37]" />
@@ -233,28 +233,28 @@ export const Dashboard: React.FC<DashboardProps> = ({
       </div>
 
       {/* METRICS METRICS CARDS */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#E8E1D5] shadow-xs space-y-1">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-5 z-10 relative">
+        <div className="glass-panel p-6 rounded-3xl border border-[#E8E1D5] hover-lift space-y-1.5 flex flex-col justify-between group">
           <div className="text-stone-400 text-[11px] font-bold uppercase tracking-wider">Koncepty</div>
-          <div className="text-3xl font-extrabold text-[#2D3748]">{draftCount}</div>
+          <div className="text-4xl font-extrabold text-[#2D3748] tracking-tight group-hover:scale-105 transition-transform origin-left">{draftCount}</div>
           <div className="text-[11px] text-[#134027] font-semibold">Pripravené na úpravu</div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E8E1D5] shadow-xs space-y-1">
+        <div className="glass-panel p-6 rounded-3xl border border-[#E8E1D5] hover-lift space-y-1.5 flex flex-col justify-between group">
           <div className="text-stone-400 text-[11px] font-bold uppercase tracking-wider">Na revíziu</div>
-          <div className="text-3xl font-extrabold text-[#D4AF37]">{reviewCount}</div>
+          <div className="text-4xl font-extrabold text-[#D4AF37] tracking-tight group-hover:scale-105 transition-transform origin-left">{reviewCount}</div>
           <div className="text-[11px] text-amber-700 font-semibold">Čaká na schválenie</div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E8E1D5] shadow-xs space-y-1">
+        <div className="glass-panel p-6 rounded-3xl border border-[#E8E1D5] hover-lift space-y-1.5 flex flex-col justify-between group">
           <div className="text-stone-400 text-[11px] font-bold uppercase tracking-wider">Naplánované</div>
-          <div className="text-3xl font-extrabold text-[#134027]">{scheduledCount}</div>
+          <div className="text-4xl font-extrabold text-[#134027] tracking-tight group-hover:scale-105 transition-transform origin-left">{scheduledCount}</div>
           <div className="text-[11px] text-stone-400 font-medium italic">Automatické publikovanie</div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E8E1D5] shadow-xs space-y-1">
+        <div className="glass-panel p-6 rounded-3xl border border-[#E8E1D5] hover-lift space-y-1.5 flex flex-col justify-between group">
           <div className="text-stone-400 text-[11px] font-bold uppercase tracking-wider">Publikované</div>
-          <div className="text-3xl font-extrabold text-emerald-700">{publishedCount}</div>
+          <div className="text-4xl font-extrabold text-emerald-700 tracking-tight group-hover:scale-105 transition-transform origin-left">{publishedCount}</div>
           <div className="text-[11px] text-stone-400 font-medium italic">Aktívne na sieťach</div>
         </div>
       </section>
@@ -262,8 +262,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* RECENT POSTS QUEUE & IDEAS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Recent Posts Queue */}
-        <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E8E1D5] shadow-sm overflow-hidden space-y-0">
-          <div className="px-6 py-4 border-b border-[#E8E1D5] bg-[#FAF8F5] flex items-center justify-between">
+        <div className="lg:col-span-8 glass-panel rounded-3xl border border-[#E8E1D5] overflow-hidden space-y-0">
+          <div className="px-6 py-5 border-b border-white/40 bg-white/50 backdrop-blur-md flex items-center justify-between">
             <h3 className="font-bold text-xs text-[#2D3748] uppercase tracking-wider flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#134027]" />
               Fronta najbližších príspevkov
@@ -294,7 +294,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <div
                     key={post.id}
                     onClick={() => onViewPost(post)}
-                    className="p-4 flex items-center gap-4 hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+                    className="p-5 flex items-center gap-4 hover:bg-white/60 hover-lift transition-colors cursor-pointer"
                   >
                     <img
                       src={primaryVariant?.mediaUrl || 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=100&q=80'}
@@ -318,7 +318,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Recommended Topics */}
-        <div className="lg:col-span-4 bg-[#F5F1EB] p-5 rounded-2xl border border-[#E8E1D5] space-y-4">
+        <div className="lg:col-span-4 glass-panel p-6 rounded-3xl border border-[#E8E1D5] space-y-5 bg-gradient-to-b from-[#F5F1EB]/80 to-transparent">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-xs text-[#134027] uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-[#D4AF37]" />
@@ -331,7 +331,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <div
                 key={idea.id}
                 onClick={() => onStartWizard(idea.templateId, idea.initialTopic)}
-                className="bg-white p-3.5 rounded-xl border border-[#E8E1D5] hover:border-[#134027] shadow-xs transition-all cursor-pointer group space-y-1.5"
+                className="glass-panel p-4 rounded-2xl border border-[#E8E1D5] hover:border-[#D4AF37] hover-lift cursor-pointer group space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold bg-[#134027]/10 text-[#134027] px-2 py-0.5 rounded uppercase">

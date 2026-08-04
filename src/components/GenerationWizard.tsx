@@ -613,14 +613,14 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
               <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
                 <button
                   onClick={() => setStep(1)}
-                  className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="glass-panel hover:bg-white/80 text-[#2D3748] font-bold px-5 py-3 rounded-2xl hover-lift border border-[#E8E1D5] text-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" /> Späť to Inputs
                 </button>
 
                 <button
                   onClick={() => handleGenerateVisual()}
-                  className="bg-[#3D8D95] hover:bg-[#347A81] text-white font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-sm"
+                  className="bg-gradient-to-r from-[#3D8D95] to-[#2B6A70] hover:from-[#347A81] hover:to-[#22575C] text-white font-extrabold px-8 py-3 rounded-2xl hover-lift shadow-lg text-xs flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <ImageIcon className="w-4 h-4 text-amber-300" />
                   Proceed to Visual Generation <ArrowRight className="w-4 h-4" />
@@ -735,14 +735,14 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
           <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
             <button
               onClick={() => setStep(2)}
-              className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="glass-panel hover:bg-white/80 text-[#2D3748] font-bold px-5 py-3 rounded-2xl hover-lift border border-[#E8E1D5] text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Späť to Copy
             </button>
 
             <button
               onClick={() => setStep(4)}
-              className="bg-[#3D8D95] hover:bg-[#347A81] text-white font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-gradient-to-r from-[#3D8D95] to-[#2B6A70] hover:from-[#347A81] hover:to-[#22575C] text-white font-extrabold px-8 py-3 rounded-2xl hover-lift shadow-lg text-xs flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <Edit3 className="w-4 h-4 text-amber-300" />
               Light Edit Pass <ArrowRight className="w-4 h-4" />
@@ -810,14 +810,14 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
           <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
             <button
               onClick={() => setStep(3)}
-              className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="glass-panel hover:bg-white/80 text-[#2D3748] font-bold px-5 py-3 rounded-2xl hover-lift border border-[#E8E1D5] text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Späť to Visuals
             </button>
 
             <button
               onClick={() => setStep(5)}
-              className="bg-[#3D8D95] hover:bg-[#347A81] text-white font-bold px-6 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-gradient-to-r from-[#3D8D95] to-[#2B6A70] hover:from-[#347A81] hover:to-[#22575C] text-white font-extrabold px-8 py-3 rounded-2xl hover-lift shadow-lg text-xs flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <Calendar className="w-4 h-4 text-amber-300" />
               Final Review & Schedule <ArrowRight className="w-4 h-4" />
@@ -882,7 +882,7 @@ export const GenerationWizard: React.FC<GenerationWizardProps> = ({
           <div className="pt-4 flex items-center justify-between border-t border-[#F5F1EB]">
             <button
               onClick={() => setStep(4)}
-              className="bg-[#FAF8F5] hover:bg-[#E8E1D5] text-[#2D3748] font-semibold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="glass-panel hover:bg-white/80 text-[#2D3748] font-bold px-5 py-3 rounded-2xl hover-lift border border-[#E8E1D5] text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Späť to Edit
             </button>
